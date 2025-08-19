@@ -44,7 +44,6 @@ export class AppComponent {
   onHightChange(event:Event){
     let input = event.target as HTMLInputElement;
     this.hight = parseFloat(input.value);
-
   }
 
   onMilesChange(event:Event){
@@ -52,3 +51,4 @@ export class AppComponent {
     this.miles = parseFloat(input.value);
   } 
 }
+

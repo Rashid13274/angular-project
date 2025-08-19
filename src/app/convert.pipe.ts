@@ -16,7 +16,7 @@ export class ConvertPipe implements PipeTransform {
       case 'km':
         return value *  1.609344;
       case 'm': 
-        return value *  1.609344 * 100;
+        return value *  1.609344 * 1000;
       case 'cm': 
         return value *  1.609344 * 100* 1000;
         default :
