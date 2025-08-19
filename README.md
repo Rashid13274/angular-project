@@ -1,27 +1,110 @@
-# TemplateForm
+## Development Server
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.1.1.
+Run `ng serve` for a dev server. Navigate to [http://localhost:4200/](http://localhost:4200/). The application will automatically reload if you change any of the source files.
 
-## Development server
+---
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Template-Driven Form Example
 
-## Code scaffolding
+### Template (`app.component.html`)
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+#### Form Declaration
 
-## Build
+```html
+<form (ngSubmit)="onSubmit()" #emailForm="ngForm">
+    <input
+        class="input"
+        type="email"
+        pattern=".+@.+\..+"
+        required
+        name="email"
+        [(ngModel)]="email"
+        [ngClass]="{'is-danger': emailControl.invalid && emailControl.touched}"
+        #emailControl="ngModel"
+    />
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+    <ng-container *ngIf="emailControl.invalid && emailControl.touched">
+        <div class="help is-danger" *ngIf="emailControl.errors?.['required']">
+            You must enter an email
+        </div>
+        <div class="help is-danger" *ngIf="emailControl.errors?.['pattern']">
+            Please enter a valid email
+        </div>
+    </ng-container>
 
-## Running unit tests
+    <button class="button is-primary" [disabled]="emailForm.invalid">submit</button>
+</form>
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+**Key Points:**
+- Uses Angular's template-driven forms (`ngForm`).
+- `(ngSubmit)` binds form submission to the `onSubmit()` method.
+- `#emailForm="ngForm"` creates a local template variable for the form.
+- Input field uses:
+    - `type="email"`: HTML5 email input.
+    - `pattern=".+@.+\..+"`: Basic email validation regex.
+    - `required`: Field must be filled.
+    - `name="email"`: Required for `ngModel`.
+    - `[(ngModel)]="email"`: Two-way binding.
+    - `[ngClass]`: Adds `is-danger` class if invalid and touched.
+    - `#emailControl="ngModel"`: Local variable for validation.
+- Validation messages show if the input is invalid and touched.
+- Submit button is disabled if the form is invalid.
 
-## Running end-to-end tests
+---
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Explanation of Controls
+- `#emailForm="ngForm"`:
+Template reference variable for the form. Gives you access to the form's validity and controls.
 
-## Further help
+`#emailControl="ngModel"`:
+Template reference variable for the input's NgModel directive. Lets you check the validity and state of this input.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+### Component (`app.component.ts`)
+
+```typescript
+import { Component } from '@angular/core';
+
+@Component({
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+    email = '';
+    onSubmit() {
+        console.log(this.email);
+    }
+}
+```
+
+- `email`: Property bound to the input field.
+- `onSubmit()`: Called on form submission; logs the email.
+
+---
+
+## What is a Template-Driven Form?
+
+- Uses directives in the template (`ngModel`, `ngForm`, etc.) to manage form state and validation.
+- Most logic is in the template, not the component class.
+- Suitable for simple forms.
+
+---
+
+## How to Implement
+
+1. Import `FormsModule` in your app module.
+2. Use `ngForm` and `ngModel` in your template.
+3. Bind form controls to component properties.
+4. Use Angular validation attributes (`required`, `pattern`, etc.).
+5. Handle form submission with `(ngSubmit)`.
+
+---
+
+## Best Practices
+
+- Always add a `name` attribute to inputs using `ngModel`.
+- Use local template variables (`#var="ngModel"`) for validation.
+- Use `[disabled]="form.invalid"` to prevent invalid submissions.
+- For complex forms, consider reactive forms instead.
+
