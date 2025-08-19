@@ -22,11 +22,12 @@ export class AppComponent implements OnInit {
     // Change the sentence every minute
     this.intervalId = setInterval(() => {
       this.generateSentence();
-    }, 60000); // 1 minute
+    }, 30000); // 1 minute // 30 second.
   }
 
   generateSentence(): void {
-    this.randomSentence = faker.lorem.sentence();
+    // this.randomSentence = faker.lorem.sentence();
+    this.randomSentence = faker.lorem.paragraph();
     this.userInput = ''; // Clear user input for the new sentence
   }
 
