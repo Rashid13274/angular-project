@@ -1,0 +1,84 @@
+ <div class="container">
+      <h1>Angular RxJS Operators Guide</h1>
+      
+      <!-- Search Example -->
+      <div class="section">
+        <h2>1. Search with debounceTime & distinctUntilChanged</h2>
+        <input 
+          #searchInput 
+          (input)="onSearchInput($event)" 
+          placeholder="Search users..."
+          class="search-input">
+        <div class="results">
+          <div *ngFor="let result of searchResults">
+            {{ result.name }} - {{ result.email }}
+          </div>
+        </div>
+        <p class="explanation">
+          <strong>Best for:</strong> Search inputs, form validation<br>
+          <strong>Avoid:</strong> Real-time data that needs immediate response
+        </p>
+      </div>
+
+      <!-- HTTP Request Strategies -->
+      <div class="section">
+        <h2>2. HTTP Request Strategies</h2>
+        
+        <button (click)="demonstrateSwitchMap()">switchMap (Cancel Previous)</button>
+        <button (click)="demonstrateMergeMap()">mergeMap (Parallel)</button>
+        <button (click)="demonstrateConcatMap()">concatMap (Sequential)</button>
+        <button (click)="demonstrateExhaustMap()">exhaustMap (Ignore New)</button>
+        
+        <div class="results">
+          <div *ngFor="let result of httpResults">{{ result }}</div>
+        </div>
+        
+        <div class="explanations">
+          <p><strong>switchMap:</strong> Best for search, navigation. Avoid for critical operations.</p>
+          <p><strong>mergeMap:</strong> Best for independent parallel requests. Avoid for ordered operations.</p>
+          <p><strong>concatMap:</strong> Best for ordered operations. Avoid for time-sensitive tasks.</p>
+          <p><strong>exhaustMap:</strong> Best for preventing duplicate submissions. Avoid for user interactions.</p>
+        </div>
+      </div>
+
+      <!-- Error Handling -->
+      <div class="section">
+        <h2>3. Error Handling</h2>
+        <button (click)="demonstrateErrorHandling()">Trigger API Error</button>
+        <div class="results">
+          <div [style.color]="errorMessage ? 'red' : 'green'">
+            {{ apiStatus }}
+          </div>
+        </div>
+        <p class="explanation">
+          <strong>Best for:</strong> All HTTP requests, critical operations<br>
+          <strong>Avoid:</strong> Overusing retry for server errors
+        </p>
+      </div>
+
+      <!-- Data Combination -->
+      <div class="section">
+        <h2>4. Data Combination</h2>
+        <button (click)="demonstrateCombineLatest()">Combine User & Settings</button>
+        <div class="results">
+          <div>{{ combinedData }}</div>
+        </div>
+        <p class="explanation">
+          <strong>combineLatest:</strong> Best for forms, dashboards<br>
+          <strong>withLatestFrom:</strong> Best for triggered operations
+        </p>
+      </div>
+
+      <!-- Memory Management -->
+      <div class="section">
+        <h2>5. Memory Management & Sharing</h2>
+        <button (click)="demonstrateSharing()">Demonstrate Sharing</button>
+        <div class="results">
+          <div>Shared data calls: {{ sharedDataCalls }}</div>
+        </div>
+        <p class="explanation">
+          <strong>share/shareReplay:</strong> Best for expensive operations<br>
+          <strong>takeUntil:</strong> Essential for preventing memory leaks
+        </p>
+      </div>
+    </div>

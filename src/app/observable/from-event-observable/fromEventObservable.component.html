@@ -1,0 +1,55 @@
+ <div class="container">
+      <h2>Simple fromEvent & Map Operators Demo</h2>
+      
+      <!-- Example 1: Button Click Counter -->
+      <div class="demo-section">
+        <h3>1. Button Click Counter</h3>
+        <button #clickButton class="demo-button">Click Me!</button>
+        <p>Clicks: <strong>{{ clickCount }}</strong></p>
+        <p class="explanation">fromEvent captures click events → map transforms to count</p>
+      </div>
+
+      <!-- Example 2: Input Text Length -->
+      <div class="demo-section">
+        <h3>2. Real-time Text Length</h3>
+        <input #textInput type="text" placeholder="Type something..." class="demo-input">
+        <p>Text Length: <strong>{{ textLength }}</strong></p>
+        <p>Current Text: <em>"{{ currentText }}"</em></p>
+        <p class="explanation">fromEvent captures input → map transforms to text length</p>
+      </div>
+
+      <!-- Example 3: Mouse Position -->
+      <div class="demo-section">
+        <h3>3. Mouse Position Tracker</h3>
+        <div #mouseArea class="mouse-area">
+          Move mouse here!
+          <div class="mouse-info">
+            <p>X: {{ mouseX }}, Y: {{ mouseY }}</p>
+          </div>
+        </div>
+        <p class="explanation">fromEvent captures mousemove → map extracts coordinates</p>
+      </div>
+
+      <!-- Example 4: Key Press Logger -->
+      <div class="demo-section">
+        <h3>4. Key Press Logger</h3>
+        <input #keyInput type="text" placeholder="Press any key..." class="demo-input">
+        <p>Last Key: <strong>{{ lastKey }}</strong></p>
+        <p>Key Code: <strong>{{ keyCode }}</strong></p>
+        <p class="explanation">fromEvent captures keydown → map extracts key info</p>
+      </div>
+
+      <!-- Visual Pipeline -->
+      <div class="pipeline">
+        <h3>How it Works:</h3>
+        <div class="pipeline-flow">
+          <div class="step">DOM Event</div>
+          <div class="arrow">→</div>
+          <div class="step">fromEvent()</div>
+          <div class="arrow">→</div>
+          <div class="step">map()</div>
+          <div class="arrow">→</div>
+          <div class="step">subscribe()</div>
+        </div>
+      </div>
+    </div>

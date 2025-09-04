@@ -1,0 +1,32 @@
+<!-- basic-observable.component.html -->
+<div class="container">
+    <h2>Observable in Angular</h2>
+    
+    <div class="data-container">
+        <!-- Show message when no data -->
+        <div *ngIf="data.length === 0" class="no-data">
+            <div class="no-data-icon">📊</div>
+            <p>Click "Get Data" to load observable data</p>
+        </div>
+        
+        <!-- Display data items -->
+        <div *ngIf="data.length > 0" class="data-wrapper">
+            <div class="data-header">
+                <span>Observable Data Stream</span>
+                <span class="data-count">{{ data.length }} items</span>
+            </div>
+            
+            <div class="data-list" *ngFor="let x of data; let i = index; trackBy: trackByFn">
+                <div class="data-item-number">{{ i + 1 }}</div>
+                <div class="data-item-content">{{ x }}</div>
+            </div>
+        </div>
+    </div>
+    
+    <button 
+        (click)="GetAsyncData()" 
+        class="data-button"
+        [class.has-data]="data.length > 0">
+        {{ data.length > 0 ? 'Refresh Data' : 'Get Data' }}
+    </button>
+</div>

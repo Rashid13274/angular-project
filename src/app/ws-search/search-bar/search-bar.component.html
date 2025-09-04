@@ -1,0 +1,28 @@
+<div class="box">
+    <form (submit)="OnFormSubmit($event)">
+        <input
+        placeholder="Enter your text"
+        class="input"
+        (input)="onInput($event)"
+        >
+    </form>
+</div>
+
+<!-- 
+Purpose of (submit) in Angular Forms
+(submit) is an Angular event binding for the native HTML form submit event.
+When the user presses Enter inside the input or clicks a submit button, the form emits a submit event.
+By binding (submit)="OnFormSubmit($event)", you ensure that your OnFormSubmit method is called whenever the form is submitted.
+This is useful for search bars, login forms, or any input where you want to process the data when the user submits the form.
+Why use (submit) instead of (click)?
+(submit) works for all ways a form can be submitted (pressing Enter, clicking a submit button, etc.).
+It prevents the default browser behavior (like page reload) if you call $event.preventDefault() in your handler.
+It’s the standard way to handle form submissions in Angular.
+Example
+<form (submit)="OnFormSubmit($event)">
+  <input placeholder="Search Wikipedia" />
+</form>
+In summary:
+You use (submit) to handle the form submission event, 
+making your component respond to user actions in a standard and accessible way.
+-->

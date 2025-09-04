@@ -1,0 +1,26 @@
+<div>
+    <h4>{{images[currentPage].title}}</h4>
+    <img [src]="images[currentPage].url">
+  </div> 
+
+
+  <nav>
+    <ul class="pagination">
+        <li class="page-item" [ngClass]="{disabled: currentPage === 0 }">
+            <!-- <a class="page-link" (click)="currentPage = currentPage - 1">prev</a> -->
+            <a class="page-link" (click)="goToPrevPage()">prev</a>
+        </li>
+
+        <ng-container *ngFor="let item of images; let i = index">
+            <li class="page-item" [ngClass]="{active: currentPage === i}" *ngIf="windowIndex(i)">
+                <a class="page-link" (click)="currentPage = i" >{{i + 1}}</a>
+            </li>
+        </ng-container>
+
+        <li class="page-item" [ngClass]="{disabled: currentPage === images.length -1 }">
+            <!-- <a class="page-link" (click)="currentPage = currentPage + 1">next</a> -->
+            <a class="page-link" (click)="goToNextPage()">next</a>
+        </li>
+
+    </ul>
+  </nav>

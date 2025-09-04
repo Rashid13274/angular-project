@@ -1,0 +1,140 @@
+<div class="container">
+      <h1>Angular RxJS 'of' Operator Complete Guide</h1>
+      
+      <!-- 1. Basic Usage -->
+      <div class="section">
+        <h2>1. Basic 'of' Operator Usage</h2>
+        <button (click)="demonstrateBasicOf()">Create Observable with 'of'</button>
+        <div class="results">
+          <div *ngFor="let result of basicResults">{{ result }}</div>
+        </div>
+        <div class="explanation">
+          <strong>Best for:</strong> Creating observables from static values, testing, initial values<br>
+          <strong>Use when:</strong> You have known values to emit synchronously<br>
+          <strong>Avoid when:</strong> Working with arrays (use 'from'), promises, or async operations
+        </div>
+      </div>
+
+      <!-- 2. Error Handling Fallbacks -->
+      <div class="section">
+        <h2>2. Error Handling & Fallback Values</h2>
+        <button (click)="demonstrateErrorFallback()">API Call with Fallback</button>
+        <div class="results">
+          <div [ngClass]="{'error': errorResult.includes('Error'), 'success': !errorResult.includes('Error')}">
+            {{ errorResult }}
+          </div>
+        </div>
+        <div class="explanation">
+          <strong>Best for:</strong> Providing fallback data when API fails<br>
+          <strong>Use when:</strong> You want graceful degradation<br>
+          <strong>Avoid when:</strong> You need to propagate errors up the chain
+        </div>
+      </div>
+
+      <!-- 3. Conditional Data Flow -->
+      <div class="section">
+        <h2>3. Conditional Data Flow</h2>
+        <div class="controls">
+          <label>
+            <input type="radio" name="userType" value="admin" (change)="setUserType('admin')" checked>
+            Admin
+          </label>
+          <label>
+            <input type="radio" name="userType" value="user" (change)="setUserType('user')">
+            User
+          </label>
+          <label>
+            <input type="radio" name="userType" value="guest" (change)="setUserType('guest')">
+            Guest
+          </label>
+        </div>
+        <button (click)="demonstrateConditionalFlow()">Load User Data</button>
+        <div class="results">
+          <div *ngFor="let item of conditionalResults">{{ item }}</div>
+        </div>
+        <div class="explanation">
+          <strong>Best for:</strong> Different data based on conditions<br>
+          <strong>Use when:</strong> You need to return different static data<br>
+          <strong>Avoid when:</strong> Conditions are complex or require async operations
+        </div>
+      </div>
+
+      <!-- 4. Default Values & Empty States -->
+      <div class="section">
+        <h2>4. Default Values & Empty States</h2>
+        <button (click)="demonstrateDefaultValues()">Load Data with Defaults</button>
+        <div class="results">
+          <div *ngFor="let item of defaultResults">{{ item }}</div>
+        </div>
+        <div class="explanation">
+          <strong>Best for:</strong> Providing default values when data is empty<br>
+          <strong>Use when:</strong> You want to ensure UI always has data to display<br>
+          <strong>Avoid when:</strong> Default values should be dynamic or fetched from API
+        </div>
+      </div>
+
+      <!-- 5. Testing & Mocking -->
+      <div class="section">
+        <h2>5. Testing & Mocking Data</h2>
+        <div class="controls">
+          <label>
+            <input type="checkbox" [(ngModel)]="useMockData"> Use Mock Data
+          </label>
+        </div>
+        <button (click)="demonstrateMocking()">Fetch Users</button>
+        <div class="results">
+          <div *ngFor="let user of mockResults">
+            {{ user.name }} - {{ user.email }} ({{ user.role }})
+          </div>
+        </div>
+        <div class="explanation">
+          <strong>Best for:</strong> Unit testing, development phase, offline mode<br>
+          <strong>Use when:</strong> You need predictable test data<br>
+          <strong>Avoid when:</strong> Testing async behavior or real API integration
+        </div>
+      </div>
+
+      <!-- 6. Configuration & Constants -->
+      <div class="section">
+        <h2>6. Configuration & Application Constants</h2>
+        <button (click)="demonstrateConfiguration()">Load App Configuration</button>
+        <div class="results">
+          <div *ngFor="let config of configResults">{{ config }}</div>
+        </div>
+        <div class="explanation">
+          <strong>Best for:</strong> App settings, feature flags, constants<br>
+          <strong>Use when:</strong> Configuration is static or environment-based<br>
+          <strong>Avoid when:</strong> Configuration needs to be fetched from server
+        </div>
+      </div>
+
+      <!-- 7. Data Transformation Chains -->
+      <div class="section">
+        <h2>7. Data Transformation with 'of'</h2>
+        <button (click)="demonstrateTransformation()">Transform Static Data</button>
+        <div class="results">
+          <div *ngFor="let item of transformResults">{{ item }}</div>
+        </div>
+        <div class="explanation">
+          <strong>Best for:</strong> Processing static data through operator chains<br>
+          <strong>Use when:</strong> You want to apply operators to known values<br>
+          <strong>Avoid when:</strong> Data source is already an observable
+        </div>
+      </div>
+
+      <!-- 8. Common Anti-patterns -->
+      <div class="section">
+        <h2>8. Common Anti-patterns (What NOT to do)</h2>
+        <button (click)="demonstrateAntiPatterns()">Show Anti-patterns</button>
+        <div class="results">
+          <div class="warning" *ngFor="let warning of antiPatternResults">⚠️ {{ warning }}</div>
+        </div>
+        <div class="explanation error-explanation">
+          <strong>Anti-patterns to avoid:</strong><br>
+          • Using 'of' with arrays instead of 'from'<br>
+          • Using 'of' for promises instead of proper conversion<br>
+          • Overusing 'of' in complex async flows<br>
+          • Using 'of' when you need 'EMPTY' or 'throwError'
+        </div>
+      </div>
+    </div>

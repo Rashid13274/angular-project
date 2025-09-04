@@ -1,0 +1,156 @@
+<div class="container">
+      <h1>Angular Subscriptions Complete Guide</h1>
+      
+      <!-- Memory Leak Counter -->
+      <div class="memory-counter">
+        <h3>Active Subscriptions: {{ activeSubscriptions }}</h3>
+        <p class="warning" *ngIf="activeSubscriptions > 5">⚠️ Warning: High subscription count - potential memory leak!</p>
+      </div>
+
+      <!-- 1. Basic Subscription Example -->
+      <div class="section">
+        <h2>1. Basic Subscription - Timer Example</h2>
+        <div class="controls">
+          <button (click)="startBasicTimer()">Start Timer</button>
+          <button (click)="stopBasicTimer()">Stop Timer</button>
+        </div>
+        <div class="results">
+          <p>Timer Value: {{ basicTimerValue }}</p>
+          <p class="status">Status: {{ basicTimerStatus }}</p>
+        </div>
+        <div class="explanation">
+          <strong>Use Case:</strong> Periodic updates, real-time data polling<br>
+          <strong>Best Practice:</strong> Always store subscription reference for cleanup<br>
+          <strong>Memory Risk:</strong> HIGH - Must unsubscribe manually
+        </div>
+      </div>
+
+      <!-- 2. HTTP Request Subscriptions -->
+      <div class="section">
+        <h2>2. HTTP Request Subscriptions</h2>
+        <div class="controls">
+          <button (click)="fetchUsers()">Fetch Users</button>
+          <button (click)="fetchUsersWithError()">Fetch with Error</button>
+        </div>
+        <div class="results">
+          <div *ngIf="isLoading" class="loading">Loading users...</div>
+          <div *ngFor="let user of users" class="user-item">
+            {{ user.name }} - {{ user.email }} 
+            <span [class]="user.isActive ? 'active' : 'inactive'">
+              {{ user.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </div>
+          <div *ngIf="httpError" class="error">Error: {{ httpError }}</div>
+        </div>
+        <div class="explanation">
+          <strong>Use Case:</strong> API calls, data fetching<br>
+          <strong>Best Practice:</strong> HTTP observables complete automatically<br>
+          <strong>Memory Risk:</strong> LOW - Auto-completes, but handle errors
+        </div>
+      </div>
+
+      <!-- 3. Form Input Subscriptions -->
+      <div class="section">
+        <h2>3. Form Input Subscriptions (Search)</h2>
+        <div class="controls">
+          <input 
+            #searchInput
+            (input)="onSearchInput($event)"
+            placeholder="Search users (debounced)..."
+            class="search-input">
+          <button (click)="clearSearch()">Clear</button>
+        </div>
+        <div class="results">
+          <p>Search Term: "{{ currentSearchTerm }}"</p>
+          <div *ngFor="let result of searchResults" class="search-result">
+            🔍 {{ result.name }} ({{ result.email }})
+          </div>
+        </div>
+        <div class="explanation">
+          <strong>Use Case:</strong> Real-time search, form validation<br>
+          <strong>Best Practice:</strong> Use debouncing and takeUntil for cleanup<br>
+          <strong>Memory Risk:</strong> MEDIUM - Needs proper cleanup
+        </div>
+      </div>
+
+      <!-- 4. Multiple Subscriptions Management -->
+      <div class="section">
+        <h2>4. Multiple Subscriptions Management</h2>
+        <div class="controls">
+          <button (click)="startMultipleSubscriptions()">Start Multiple Timers</button>
+          <button (click)="stopAllSubscriptions()">Stop All</button>
+        </div>
+        <div class="results">
+          <p>Timer 1 (1s): {{ timer1Value }}</p>
+          <p>Timer 2 (2s): {{ timer2Value }}</p>
+          <p>Timer 3 (3s): {{ timer3Value }}</p>
+        </div>
+        <div class="explanation">
+          <strong>Use Case:</strong> Complex components with multiple data sources<br>
+          <strong>Best Practice:</strong> Use Subscription.add() or takeUntil pattern<br>
+          <strong>Memory Risk:</strong> VERY HIGH - Multiple potential leaks
+        </div>
+      </div>
+
+      <!-- 5. Subject Subscriptions -->
+      <div class="section">
+        <h2>5. Subject Subscriptions (Notification System)</h2>
+        <div class="controls">
+          <button (click)="sendNotification('info')">Send Info</button>
+          <button (click)="sendNotification('success')">Send Success</button>
+          <button (click)="sendNotification('warning')">Send Warning</button>
+          <button (click)="sendNotification('error')">Send Error</button>
+        </div>
+        <div class="results">
+          <div *ngFor="let notification of notifications" 
+               [class]="'notification notification-' + notification.type">
+            <strong>{{ notification.type.toUpperCase() }}:</strong> 
+            {{ notification.message }}
+            <small>({{ notification.timestamp | date:'short' }})</small>
+          </div>
+        </div>
+        <div class="explanation">
+          <strong>Use Case:</strong> Inter-component communication, event bus<br>
+          <strong>Best Practice:</strong> Subjects need manual cleanup<br>
+          <strong>Memory Risk:</strong> HIGH - Subjects don't auto-complete
+        </div>
+      </div>
+
+      <!-- 6. Subscription Patterns Comparison -->
+      <div class="section">
+        <h2>6. Subscription Cleanup Patterns</h2>
+        <div class="controls">
+          <button (click)="demonstrateCleanupPatterns()">Compare Cleanup Methods</button>
+        </div>
+        <div class="results">
+          <div *ngFor="let result of cleanupResults" [innerHTML]="result"></div>
+        </div>
+        <div class="explanation">
+          <strong>Pattern 1:</strong> Manual unsubscribe (error-prone)<br>
+          <strong>Pattern 2:</strong> Subscription container (better)<br>
+          <strong>Pattern 3:</strong> takeUntil pattern (BEST - automatic cleanup)
+        </div>
+      </div>
+
+      <!-- 7. Memory Leak Demonstration -->
+      <div class="section">
+        <h2>7. Memory Leak Prevention</h2>
+        <div class="controls">
+          <button (click)="createMemoryLeak()">⚠️ Create Memory Leak</button>
+          <button (click)="createSafeSubscription()">✅ Create Safe Subscription</button>
+          <button (click)="cleanupAllSubscriptions()">🧹 Cleanup All</button>
+        </div>
+        <div class="results">
+          <p>Leaked Subscriptions: {{ leakedSubscriptions.length }}</p>
+          <p>Safe Subscriptions: {{ safeSubscriptions.length }}</p>
+          <div class="warning" *ngIf="leakedSubscriptions.length > 0">
+            ⚠️ {{ leakedSubscriptions.length }} subscriptions are potentially leaking memory!
+          </div>
+        </div>
+        <div class="explanation">
+          <strong>Memory Leaks:</strong> Subscriptions that never unsubscribe<br>
+          <strong>Symptoms:</strong> Increasing memory usage, slow performance<br>
+          <strong>Prevention:</strong> Always use takeUntil or proper cleanup
+        </div>
+      </div>
+    </div>

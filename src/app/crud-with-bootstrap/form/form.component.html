@@ -1,0 +1,128 @@
+<!-- ============================== simple approach ===================================== -->
+
+  <div class="container-fluid p-4" style="background-color: #f8f9fa;">
+    <div class="row g-4">
+      <!-- Employee List -->
+      <div class="col-md-7">
+        <div class="card shadow">
+          <div class="card-header text-white fw-bold fs-5 py-3" style="background-color: #198754;">
+            Employee List
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover mb-0">
+                <thead style="background-color: #f8f9fa;">
+                  <tr>
+                    <th class="px-4 py-3 text-dark fw-bold">Sr No</th>
+                    <th class="px-4 py-3 text-dark fw-bold">Name</th>
+                    <th class="px-4 py-3 text-dark fw-bold">Contact No.</th>
+                    <th class="px-4 py-3 text-dark fw-bold">Email-id</th>
+                    <th class="px-4 py-3 text-dark fw-bold">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let emp of employees; let i = index">
+                    <td class="px-4">{{ i + 1 }}</td>
+                    <td class="px-4">{{ emp.name }}</td>
+                    <td class="px-4">{{ emp.contact }}</td>
+                    <td class="px-4">{{ emp.email }}</td>
+                    <td class="px-4">
+                      <button class="btn btn-sm btn-warning me-2" (click)="onEdit(emp)">
+                        Edit
+                      </button>
+                      <button class="btn btn-sm btn-danger" (click)="onDelete(emp.id)">
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employee Form -->
+      <div class="col-md-5">
+        <div class="card shadow">
+          <div class="card-header text-white fw-bold fs-5 py-3" style="background-color: #198754;">
+            {{ isEditing ? 'Edit' : 'New' }} Employee
+          </div>
+          <div class="card-body p-4">
+            <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Emp-Id</label>
+                <input formControlName="empId" type="text" class="form-control shadow-sm" 
+                      placeholder="Enter Employee ID">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Name</label>
+                <input formControlName="name" type="text" class="form-control shadow-sm" 
+                      placeholder="Enter Name" required>
+                <div *ngIf="employeeForm.get('name')?.invalid && employeeForm.get('name')?.touched" 
+                    class="text-danger mt-1">
+                  Name is required
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Email-Id</label>
+                <input formControlName="email" type="email" class="form-control shadow-sm" 
+                      placeholder="Enter Email" required>
+                <div *ngIf="employeeForm.get('email')?.invalid && employeeForm.get('email')?.touched" 
+                    class="text-danger mt-1">
+                  Valid email is required
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Contact-Info</label>
+                <input formControlName="contact" type="tel" class="form-control shadow-sm" 
+                      placeholder="Enter Contact Number" required>
+                <div *ngIf="employeeForm.get('contact')?.invalid && employeeForm.get('contact')?.touched" 
+                    class="text-danger mt-1">
+                  Contact number is required
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">City</label>
+                <input formControlName="city" type="text" class="form-control shadow-sm" 
+                      placeholder="Enter City">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">State</label>
+                <input formControlName="state" type="text" class="form-control shadow-sm" 
+                      placeholder="Enter State">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label fw-semibold">Pincode</label>
+                <input formControlName="pincode" type="text" class="form-control shadow-sm" 
+                      placeholder="Enter Pincode">
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Address</label>
+                <textarea formControlName="address" class="form-control shadow-sm" rows="3" 
+                          placeholder="Enter Address"></textarea>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="reset" class="btn btn-secondary flex-fill py-2 fw-semibold" 
+                        (click)="onReset()">
+                  Reset
+                </button>
+                <button type="submit" class="btn btn-success flex-fill py-2 fw-semibold" 
+                        [disabled]="employeeForm.invalid">
+                  {{ isEditing ? 'Update' : 'Save' }} Employee
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
