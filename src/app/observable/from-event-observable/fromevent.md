@@ -104,19 +104,32 @@ fromEvent(button, 'click')
 ## 💻 Code Examples
 
 ### 1. Button Click Counter
-```typescript
-setupClickCounter(): void {
-  fromEvent(this.button.nativeElement, 'click')  // Capture clicks
-    .pipe(
-      map(() => ++this.clickCount)                // Transform to count
-    )
-    .subscribe(count => {
-      console.log(`Clicked ${count} times`);
-    });
-}
+```ts
+fromEvent(this.button.nativeElement, 'click')   // emits a MouseEvent each time you click
+  .pipe(
+    map(() => ++this.clickCount)                 // instead of passing the MouseEvent,
+                                                 // you transform it into a number (the incremented counter)
+  )
+  .subscribe(count => {
+    console.log(`Clicked ${count} times`);
+  });
 ```
 
-**Flow**: Click Event → fromEvent → map (increment) → subscribe → Update UI
+* **`fromEvent(...)`** → emits **`MouseEvent`** objects on each click.
+* **`map(() => ++this.clickCount)`** → replaces the `MouseEvent` with your **`clickCount` number**.
+* **`subscribe(count => { ... })`** → here, `count` is **the emitted value from the observable after the `map` transformation**.
+
+👉 So in your case:
+
+* **`count` is a `number`** (the updated `clickCount`, e.g., 1, 2, 3...).
+* It is **not the event itself**, because you replaced the event with the counter in the `map`.
+
+```ts 
+.subscribe(event => console.log(event)) // event is MouseEvent
+```
+✅ In your code, `count` = **number of clicks so far**.
+
+
 
 ### 2. Real-time Input Length
 ```typescript
@@ -130,6 +143,7 @@ setupTextLength(): void {
     });
 }
 ```
+
 
 **Flow**: Input Event → fromEvent → map (extract length) → subscribe → Display length
 
